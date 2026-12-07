@@ -1,0 +1,214 @@
+/* Colours in one place, so they're easy to change. */
+:root {
+  /* Palette */
+  --orange: #e43d12;
+  --rose: #d6536d;
+  --pink: #ffa2b6;
+  --mustard: #efb11d;
+  --stone: #ebe9e1;
+  /* Extra dark brown for body text. Orange on stone only passes
+     contrast for large text, so small text uses this instead. */
+  --ink: #2b1710;
+
+  --radius: 14px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background-color: var(--stone);
+}
+
+/* Keeps the footer at the bottom on short pages */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* Header: same stone colour as the page, like the reference */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+}
+
+/* Logo-style site title. Orange is fine here because
+   the text is large and bold (24px+). */
+.site-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--orange);
+  text-transform: lowercase;
+}
+
+header ul {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Nav links: small uppercase, like the reference */
+header a {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+header a:hover {
+  background-color: var(--pink);
+}
+
+/* The page you're on is a dark pill */
+header a[aria-current='page'] {
+  background-color: var(--ink);
+  color: var(--stone);
+}
+
+/* The big title: narrow, extra bold, uppercase and orange.
+   font-stretch: 75% uses the font's narrowest width. */
+h1 {
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin: 0 0 2rem;
+}
+
+/* Links in body text: dark text with a thick orange underline */
+a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+/* A clear outline when you tab with the keyboard */
+a:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* Country list: a grid of cards */
+main ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+/* Every country card is pink */
+main li a {
+  /* Flex puts the flag and name side by side, centred */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radius);
+  background-color: var(--pink);
+  color: var(--ink);
+  font-size: 1.3rem;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+/* Cards lift a little on hover */
+main li a:hover {
+  transform: translateY(-4px);
+}
+
+/* Flag on each country card */
+.flag {
+  width: 40px;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Big flag above the country name */
+.flag-large {
+  display: block;
+  width: 160px;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
+
+/* Country details: one white card with a rose edge */
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.75rem 1.5rem;
+  margin: 0 0 2rem;
+  padding: 1.5rem 2rem;
+  max-width: 700px;
+  background-color: #ffffff;
+  border-left: 8px solid var(--rose);
+  border-radius: var(--radius);
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+}
+
+/* Stack labels on top of values on small screens */
+@media (max-width: 500px) {
+  dl {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  dd {
+    margin-bottom: 0.75rem;
+  }
+}
+
+footer {
+  padding: 1.25rem 2rem;
+  background-color: var(--mustard);
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* Turn off the movement for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
